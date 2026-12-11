@@ -8,6 +8,10 @@ var state = {
   mode: 'new'     // new 一次新占卜 | history 查看历史
 }
 
+function isFreeDraw() {
+  return state.spread.count === 0
+}
+
 function $(id) {
   return document.getElementById(id)
 }
@@ -58,7 +62,7 @@ function startDraw(spreadId) {
   state.spread = getSpreadById(spreadId) || SPREADS[0]
   state.picked = []
   $('draw-title').textContent = state.spread.name
-  $('draw-count').textContent = '共 ' + state.spread.count + ' 张'
+  $('draw-count').textContent = isFreeDraw() ? '不限张数' : '共 ' + state.spread.count + ' 张'
   $('stage-shuffle').classList.remove('hidden')
   $('stage-pick').classList.add('hidden')
   $('deck').classList.remove('shuffling')
@@ -110,7 +114,8 @@ function onPickCard(slot) {
     state.picked = state.picked.filter(function (p) { return p.slot !== slot })
     $('fan').children[slot].classList.remove('selected')
   } else {
-    if (state.picked.length >= count) return
+    // 自由抽牌不限张数；固定牌阵选满后不可再加
+    if (!isFreeDraw() && state.picked.length >= count) return
     // 约 22% 概率逆位
     card.selected = true
     state.picked.push({ slot: slot, cardId: card.cardId, upright: Math.random() > 0.22 })
@@ -118,16 +123,21 @@ function onPickCard(slot) {
   }
 
   updatePickTip()
-  $('btn-reveal').classList.toggle('hidden', state.picked.length !== count)
+  var reveal = isFreeDraw()
+    ? state.picked.length > 0
+    : state.picked.length === count
+  $('btn-reveal').classList.toggle('hidden', !reveal)
 }
 
 function updatePickTip() {
-  $('pick-tip').textContent =
-    '凭直觉点击 ' + state.spread.count + ' 张牌（已选 ' + state.picked.length + '/' + state.spread.count + '）'
+  $('pick-tip').textContent = isFreeDraw()
+    ? '凭直觉点击任意张数的牌（已选 ' + state.picked.length + ' 张）'
+    : '凭直觉点击 ' + state.spread.count + ' 张牌（已选 ' + state.picked.length + '/' + state.spread.count + '）'
 }
 
 function goResult() {
-  if (state.picked.length !== state.spread.count) return
+  if (!isFreeDraw() && state.picked.length !== state.spread.count) return
+  if (state.picked.length === 0) return
   state.current = {
     id: null,
     ts: Date.now(),

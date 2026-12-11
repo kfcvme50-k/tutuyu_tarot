@@ -61,6 +61,13 @@ var SPREADS = [
       { name: '期望', desc: '内心的希望与恐惧' },
       { name: '结果', desc: '事情的最终走向' }
     ]
+  },
+  {
+    id: 'free',
+    name: '自由抽牌',
+    count: 0,
+    desc: '不限张数，想抽几张就抽几张',
+    positions: []
   }
 ]
 
