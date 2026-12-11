@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#17102b">
+  <title>兔兔鱼塔罗</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- 首页：选牌阵 -->
+    <section id="view-home" class="view">
+      <div class="hero">
+        <div class="hero-star">✦</div>
+        <div class="hero-title">兔兔鱼塔罗</div>
+        <div class="hero-sub">静下心来，想着你想问的问题</div>
+      </div>
+      <div id="spread-list" class="spread-list"></div>
+      <div class="history-entry mystic-card" id="btn-history">
+        <span>📜 占卜记录</span><span class="arrow">›</span>
+      </div>
+      <div class="foot-note">牌意仅供参考 · 最终解读由你完成</div>
+    </section>
+
+    <!-- 抽牌页 -->
+    <section id="view-draw" class="view hidden">
+      <div class="view-head">
+        <button class="back-btn" id="btn-draw-back">‹ 首页</button>
+        <span id="draw-title" class="gold-text"></span>
+        <span id="draw-count" class="title-sub"></span>
+      </div>
+
+      <!-- 洗牌阶段 -->
+      <div id="stage-shuffle">
+        <div class="deck-wrap" id="deck">
+          <div class="deck-card back c3">✦</div>
+          <div class="deck-card back c2">✦</div>
+          <div class="deck-card back c1">✦</div>
+        </div>
+        <div class="tip">在心中默念你的问题，然后点击下方按钮洗牌</div>
+        <button class="btn-gold action-btn" id="btn-shuffle">洗牌</button>
+      </div>
+
+      <!-- 抽牌阶段 -->
+      <div id="stage-pick" class="hidden">
+        <div class="tip" id="pick-tip"></div>
+        <div id="fan" class="fan"></div>
+        <button class="btn-gold action-btn hidden" id="btn-reveal">翻开，开始解读</button>
+      </div>
+    </section>
+
+    <!-- 解读页 -->
+    <section id="view-result" class="view hidden">
+      <div class="res-head">
+        <span class="res-spread gold-text" id="res-title"></span>
+        <span class="res-time" id="res-time"></span>
+      </div>
+      <div class="question-tip" id="res-tip"></div>
+      <div id="res-cards"></div>
+
+      <div class="note-box mystic-card">
+        <div class="note-label gold-text">你的解读</div>
+        <textarea id="note-input" maxlength="500" placeholder="写下你自己的解读吧…"></textarea>
+      </div>
+
+      <button class="btn-gold save-btn" id="btn-save">保存到占卜记录</button>
+      <div class="res-actions">
+        <button class="btn-ghost" id="btn-redo">再抽一次</button>
+        <button class="btn-ghost" id="btn-home">返回首页</button>
+        <button class="btn-ghost danger hidden" id="btn-delete">删除这条记录</button>
+      </div>
+      <div class="foot-note">牌意仅供参考 · 最终解读由你完成</div>
+    </section>
+
+    <!-- 历史页 -->
+    <section id="view-history" class="view hidden">
+      <div class="view-head">
+        <button class="back-btn" id="btn-history-back">‹ 首页</button>
+        <span class="gold-text">占卜记录</span>
+      </div>
+      <div id="history-list"></div>
+      <div id="history-empty" class="empty hidden">
+        <div class="empty-star">✦</div>
+        <div class="empty-text">还没有占卜记录</div>
+        <div class="empty-sub">去首页抽一副牌，记录会保存在这里</div>
+      </div>
+    </section>
+
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <script src="cards.js"></script>
+  <script src="spreads.js"></script>
+  <script src="store.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
